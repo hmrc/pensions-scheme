@@ -65,7 +65,7 @@ class HipSchemeConnectorImpl @Inject()(
       .setHeader(headerUtils.hipHeader*)
       .execute[HttpResponse].map { response =>
         response.status match {
-          case OK =>
+          case OK | CREATED =>
             Right(response.json)
           case BAD_REQUEST if response.body.contains("INVALID_PAYLOAD") =>
             invalidPayloadHandler.logFailures(schemaPath, schema, registerData, url.toString)
@@ -124,7 +124,7 @@ class HipSchemeConnectorImpl @Inject()(
       .setHeader(headerUtils.integrationFrameworkHeader*)
       .execute[HttpResponse].map { response =>
         response.status match {
-          case OK =>
+          case OK | CREATED =>
             Right(response.json)
           case BAD_REQUEST if response.body.contains("INVALID_PAYLOAD") =>
             invalidPayloadHandler.logFailures(schemaPath, schema, data, url.toString)
