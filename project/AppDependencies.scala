@@ -18,8 +18,8 @@ import play.sbt.PlayImport.ws
 import sbt.*
 
 object AppDependencies {
-  private val bootstrapVersion = "10.8.0"
-  private val featureToggleClientVersion = "2.5.0"
+  private val bootstrapVersion = "10.10.0"
+  private val featureToggleClientVersion = "3.2.0"
 
   val compile: Seq[ModuleID] = Seq(
     ws,
@@ -32,7 +32,6 @@ object AppDependencies {
   )
 
   def test(scope: String = "test"): Seq[ModuleID] = Seq(
-    "uk.gov.hmrc"                 %% "bootstrap-test-play-30"                      % bootstrapVersion    % Test,
     "uk.gov.hmrc"                 %% "mongo-feature-toggles-client-test-play-30"   % featureToggleClientVersion  % Test,
     "org.scalatestplus"           %% "scalacheck-1-18"                             % "3.2.19.0"          % Test,
     "org.scalatestplus"           %% "mockito-4-6"                                 % "3.2.15.0"          % Test,

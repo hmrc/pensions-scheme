@@ -20,10 +20,9 @@ import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagName
 
 trait HipMigrationToggle(api: String) extends FeatureFlagName:
   override val name: String = s"api-$api-hip-migration-toggle"
-  override val description: Option[String] = Some(s"Migrate API $api to HIP")
 
-case object Api1359HipMigrationToggle extends HipMigrationToggle("Api1359")
-case object Api1360HipMigrationToggle extends HipMigrationToggle("Api1360")
-case object Api1444HipMigrationToggle extends HipMigrationToggle("Api1444")
-case object Api1468HipMigrationToggle extends HipMigrationToggle("Api1468")
-case object Api1660HipMigrationToggle extends HipMigrationToggle("Api1660")
+case object Api1359HipMigrationToggle extends HipMigrationToggle("1359")
+case object Api1360HipMigrationToggle extends HipMigrationToggle("1360")
+case object Api1444HipMigrationToggle extends HipMigrationToggle("1444")
+case object Api1468HipMigrationToggle extends HipMigrationToggle("1468")
+case object Api1660HipMigrationToggle extends HipMigrationToggle("1660")

@@ -27,7 +27,5 @@ class StartupModule @Inject() (environment: Environment, configuration: Configur
   override def configure(): Unit = {
     if (configuration.underlying.getBoolean("mongodb.drop.collection.scheme_variation_lock.enable"))
       bind(classOf[DropLockEntriesService]).asEagerSingleton()
-
-    bind(classOf[ApplicationStartUp]).asEagerSingleton()
   }
 }
